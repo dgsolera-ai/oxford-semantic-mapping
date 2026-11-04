@@ -1,0 +1,10 @@
+# Clases semánticas y su color (R, G, B). El índice es el valor del píxel
+# en la "imagen de clases" (mono8). 0 = sin clase.
+# A CONFIRMAR por la Parte 1 al elegir el modelo de segmentación.
+classes:
+  - {id: 0, name: sin_clase,  color: [128, 128, 128]}
+  - {id: 1, name: edificio,   color: [230,  80,  60]}
+  - {id: 2, name: vegetacion, color: [ 60, 180,  75]}
+  - {id: 3, name: suelo,      color: [170, 140, 100]}
+  - {id: 4, name: persona,    color: [255, 215,   0]}
+  - {id: 5, name: vehiculo,   color: [ 50, 120, 230]}

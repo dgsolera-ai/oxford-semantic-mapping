@@ -1,0 +1,29 @@
+# ROS 2 / colcon
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Datos y modelos (NUNCA al repositorio: se descargan con scripts/)
+data/
+*.db3
+*.mcap
+*.bag
+*.pt
+*.pth
+*.onnx
+*.engine
+
+# Resultados generados
+outputs/
+*.pcd
+*.ply
+
+# Sistema / editor
+.DS_Store
+.vscode/
+.idea/

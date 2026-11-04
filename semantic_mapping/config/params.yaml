@@ -1,0 +1,18 @@
+# Parámetros de los nodos. Los nombres de tópicos son los de la rosbag de
+# Oxford Spires y los de rko_lio (Práctica I). A revisar en la fase 1.
+segmentation_node:
+  ros__parameters:
+    use_sim_time: true
+    image_topics:
+      - /alphasense_driver_ros/cam0/debayered/image/compressed
+    model: yolov8n-seg.pt          # A decidir por la Parte 1
+    device: cuda
+
+semantic_mapper_node:
+  ros__parameters:
+    use_sim_time: true
+    cloud_topic: /rko_lio/frame
+    labels_topic: /semantic/labels
+    map_frame: odom
+    voxel_size: 0.10               # metros
+    calibration_file: ''           # ruta al fichero de calibración del dataset
