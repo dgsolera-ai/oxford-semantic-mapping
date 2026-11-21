@@ -15,4 +15,5 @@ semantic_mapper_node:
     labels_topic: /semantic/labels
     map_frame: odom
     voxel_size: 0.10               # metros
-    calibration_file: ''           # ruta al fichero de calibración del dataset
+    calibration_dir: data/calibration   # sensor.yaml + cam-lidar-imu.yaml (scripts/download_data.sh)
+    camera: cam0                       # cam0 delantera, cam1 izquierda, cam2 derecha
