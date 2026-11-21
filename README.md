@@ -45,14 +45,15 @@ Desde Ubuntu (fuera del contenedor), dentro del espacio de trabajo compartido:
 ```bash
 cd ~/ros2_ws/src
 git clone https://github.com/dgsolera-ai/oxford-semantic-mapping.git
-```
-
-Dentro del contenedor:
-
-```bash
-cd ~/ros2_ws/src/oxford-semantic-mapping
+cd oxford-semantic-mapping
 ./scripts/download_data.sh
 ```
+
+`download_data.sh` descarga la calibración del dataset en `data/calibration/`
+(`sensor.yaml` y `cam-lidar-imu.yaml`). La carpeta `data/` no se sube al repositorio.
+
+La rosbag es la secuencia de Keble College del 12/03/2024 que ya teníamos de la
+Práctica I: `~/ros2_ws/1710255615_2024-03-12-15-00-16`.
 
 ## Ejecución (un único comando)
 
@@ -61,6 +62,36 @@ cd ~/ros2_ws/src/oxford-semantic-mapping
 ```
 
 En otra terminal, RViz con el tópico `/semantic_map`.
+
+## Parte 2 · Proyección cámara-LiDAR
+
+`semantic_mapping/semantic_mapping/projection.py` calcula en qué píxel de la foto cae cada
+punto del LiDAR (modelo de cámara ojo de pez equidistante, el mismo que `cv2.fisheye`) y,
+con la imagen de clases de la Parte 1, la clase de cada punto.
+
+Uso desde Python (por ejemplo, en `semantic_mapper_node.py`):
+
+```python
+from semantic_mapping.projection import load_calibration, labels_for_points
+
+calib = load_calibration('data/calibration', 'cam0')     # cam0 = cámara delantera
+labels = labels_for_points(points, label_image, calib)
+# points:      array (N, 3) con x, y, z en el frame del LiDAR ("pandar")
+# label_image: array (1080, 1440) con el número de clase de cada píxel
+# labels:      array (N,) con la clase de cada punto; 0 = no cae en la foto
+```
+
+Importante: los puntos tienen que estar en el **frame del LiDAR** (`pandar`), como llegan
+en `/hesai/pandar`. Si vienen en otro frame (`odom`, `base`...), hay que pasarlos antes a
+`pandar`.
+
+Pruebas (dentro del contenedor):
+
+```bash
+python3 -m pytest semantic_mapping/test/test_projection.py -v     # 6 tests
+python3 scripts/extract_pair.py ~/ros2_ws/1710255615_2024-03-12-15-00-16 30 data/pair
+python3 scripts/overlay_pair.py data/pair data/calibration cam0   # genera data/pair/overlay.png
+```
 
 ## Equipo
 

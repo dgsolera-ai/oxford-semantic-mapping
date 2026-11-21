@@ -20,7 +20,8 @@ class SemanticMapperNode(Node):
         self.declare_parameter('labels_topic', '/semantic/labels')
         self.declare_parameter('map_frame', 'odom')
         self.declare_parameter('voxel_size', 0.10)
-        self.declare_parameter('calibration_file', '')
+        self.declare_parameter('calibration_dir', 'data/calibration')
+        self.declare_parameter('camera', 'cam0')
         # TODO (Parte 3): sincronizar nube + etiquetas (message_filters),
         # etiquetar con projection.labels_for_points, transformar con TF,
         # acumular con votación por vóxel y publicar /semantic_map.
