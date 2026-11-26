@@ -1,6 +1,6 @@
 # Clases semánticas y su color (R, G, B). El índice es el valor del píxel
 # en la "imagen de clases" (mono8). 0 = sin clase.
-# A CONFIRMAR por la Parte 1 al elegir el modelo de segmentación.
+# Parte 1: IDs y colores originales conservados para integrar con Dennis/Joel.
 classes:
   - {id: 0, name: sin_clase,  color: [128, 128, 128]}
   - {id: 1, name: edificio,   color: [230,  80,  60]}
@@ -8,3 +8,26 @@ classes:
   - {id: 3, name: suelo,      color: [170, 140, 100]}
   - {id: 4, name: persona,    color: [255, 215,   0]}
   - {id: 5, name: vehiculo,   color: [ 50, 120, 230]}
+
+# Nombres de clase del modelo; categorías fuera del objetivo -> 0.
+model_mapping:
+  cityscapes:
+    road: 3
+    sidewalk: 3
+    building: 1
+    wall: 0
+    fence: 0
+    pole: 0
+    traffic light: 0
+    traffic sign: 0
+    vegetation: 2
+    terrain: 3
+    sky: 0
+    person: 4
+    rider: 4
+    car: 5
+    truck: 5
+    bus: 5
+    train: 5
+    motorcycle: 5
+    bicycle: 5

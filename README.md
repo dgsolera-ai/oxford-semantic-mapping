@@ -33,6 +33,26 @@ scripts/                     descarga de datos y ejecución con un comando
 docs/                        figuras y notas para la memoria
 ```
 
+## Parte 1 · Segmentación (Carlos)
+
+Implementada con SegFormer B0 Cityscapes. Recibe una imagen RGB y devuelve IDs
+`uint8` a resolución original; el nodo publica `/semantic/labels` en `mono8`
+con la cabecera de captura. Mantiene los IDs y colores de la interfaz inicial.
+
+- [Instalación, uso e interfaz](docs/parte1.md).
+- [Resultados medidos y límites](docs/resultados_parte1.md).
+- [Validación desde rosbag](docs/validacion_rosbag.md).
+
+Preparación y demo de esta parte dentro del Docker de clase:
+
+```bash
+bash scripts/setup_segmentation.sh cuda
+bash scripts/run_segmentation.sh /ruta/a/la/rosbag 0.25 cuda
+```
+
+El nodo de mapa global y `scripts/run.sh` siguen siendo el esqueleto de la parte 3;
+la implementación de la parte 1 no completa por sí sola la demo 3D del grupo.
+
 ## Requisitos
 
 - Contenedor Docker de la asignatura (ROS 2 Jazzy, rko_lio).

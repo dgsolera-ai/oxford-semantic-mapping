@@ -5,8 +5,17 @@ segmentation_node:
     use_sim_time: true
     image_topics:
       - /alphasense_driver_ros/cam0/debayered/image/compressed
-    model: yolov8n-seg.pt          # A decidir por la Parte 1
+    labels_topic: /semantic/labels
+    model: nvidia/segformer-b0-finetuned-cityscapes-1024-1024
     device: cuda
+    input_width: 768
+    input_height: 576
+    confidence_threshold: 0.0
+    local_files_only: false
+    classes_file: ''
+    revision: ''
+    log_every_n: 30
+    warmup_iterations: 1
 
 semantic_mapper_node:
   ros__parameters:
