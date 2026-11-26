@@ -1,0 +1,122 @@
+[
+  {
+    "image": "/project/work/data/keble02/2024-03-12-keble-college-02_cam0_1710255669.397747308.jpg",
+    "valid_fraction": 0.7616891718106996,
+    "all_pixels": 1184579,
+    "all_disagreement": 0.00775212121774909,
+    "center_pixels": 388800,
+    "center_disagreement": 0.0137011316872428,
+    "border_pixels": 795779,
+    "border_disagreement": 0.004845566419822589
+  },
+  {
+    "image": "/project/work/data/keble02/2024-03-12-keble-college-02_cam0_1710255694.297626837.jpg",
+    "valid_fraction": 0.7616891718106996,
+    "all_pixels": 1184579,
+    "all_disagreement": 0.04617252205213836,
+    "center_pixels": 388800,
+    "center_disagreement": 0.022476851851851852,
+    "border_pixels": 795779,
+    "border_disagreement": 0.05774970186446237
+  },
+  {
+    "image": "/project/work/data/keble02/2024-03-12-keble-college-02_cam0_1710255719.297495946.jpg",
+    "valid_fraction": 0.7616891718106996,
+    "all_pixels": 1184579,
+    "all_disagreement": 0.03950686277572032,
+    "center_pixels": 388800,
+    "center_disagreement": 0.022970679012345677,
+    "border_pixels": 795779,
+    "border_disagreement": 0.04758607603367267
+  },
+  {
+    "image": "/project/work/data/keble02/2024-03-12-keble-college-02_cam0_1710255744.297329849.jpg",
+    "valid_fraction": 0.7616891718106996,
+    "all_pixels": 1184579,
+    "all_disagreement": 0.016202380761435074,
+    "center_pixels": 388800,
+    "center_disagreement": 0.031224279835390948,
+    "border_pixels": 795779,
+    "border_disagreement": 0.00886301347484666
+  },
+  {
+    "image": "/project/work/data/keble02/2024-03-12-keble-college-02_cam0_1710255769.197139023.jpg",
+    "valid_fraction": 0.7616891718106996,
+    "all_pixels": 1184579,
+    "all_disagreement": 0.02167521119317496,
+    "center_pixels": 388800,
+    "center_disagreement": 0.025763888888888888,
+    "border_pixels": 795779,
+    "border_disagreement": 0.019677573798755683
+  },
+  {
+    "image": "/project/work/data/keble02/2024-03-12-keble-college-02_cam0_1710255794.196962557.jpg",
+    "valid_fraction": 0.7616891718106996,
+    "all_pixels": 1184579,
+    "all_disagreement": 0.016158483309260084,
+    "center_pixels": 388800,
+    "center_disagreement": 0.02155349794238683,
+    "border_pixels": 795779,
+    "border_disagreement": 0.013522598610920871
+  },
+  {
+    "image": "/project/work/data/keble02/2024-03-12-keble-college-02_cam0_1710255819.346768294.jpg",
+    "valid_fraction": 0.7616891718106996,
+    "all_pixels": 1184579,
+    "all_disagreement": 0.03439618632442412,
+    "center_pixels": 388800,
+    "center_disagreement": 0.010833333333333334,
+    "border_pixels": 795779,
+    "border_disagreement": 0.04590847458905048
+  },
+  {
+    "image": "/project/work/data/keble02/2024-03-12-keble-college-02_cam0_1710255844.296480663.jpg",
+    "valid_fraction": 0.7616891718106996,
+    "all_pixels": 1184579,
+    "all_disagreement": 0.1911573647684114,
+    "center_pixels": 388800,
+    "center_disagreement": 0.05393775720164609,
+    "border_pixels": 795779,
+    "border_disagreement": 0.2581998268363453
+  },
+  {
+    "image": "/project/work/data/keble02/2024-03-12-keble-college-02_cam0_1710255869.396218540.jpg",
+    "valid_fraction": 0.7616891718106996,
+    "all_pixels": 1184579,
+    "all_disagreement": 0.2172577768135346,
+    "center_pixels": 388800,
+    "center_disagreement": 0.11393261316872429,
+    "border_pixels": 795779,
+    "border_disagreement": 0.2677401640405188
+  },
+  {
+    "image": "/project/work/data/keble02/2024-03-12-keble-college-02_cam0_1710255894.295978050.jpg",
+    "valid_fraction": 0.7616891718106996,
+    "all_pixels": 1184579,
+    "all_disagreement": 0.027390321793649895,
+    "center_pixels": 388800,
+    "center_disagreement": 0.021656378600823045,
+    "border_pixels": 795779,
+    "border_disagreement": 0.03019179948201699
+  },
+  {
+    "image": "/project/work/data/keble02/2024-03-12-keble-college-02_cam0_1710255919.395707165.jpg",
+    "valid_fraction": 0.7616891718106996,
+    "all_pixels": 1184579,
+    "all_disagreement": 0.014725062659392071,
+    "center_pixels": 388800,
+    "center_disagreement": 0.030972222222222224,
+    "border_pixels": 795779,
+    "border_disagreement": 0.006787060226520177
+  },
+  {
+    "image": "/project/work/data/keble02/2024-03-12-keble-college-02_cam0_1710255944.445470852.jpg",
+    "valid_fraction": 0.7616891718106996,
+    "all_pixels": 1184579,
+    "all_disagreement": 0.02514057736968155,
+    "center_pixels": 388800,
+    "center_disagreement": 0.05380915637860082,
+    "border_pixels": 795779,
+    "border_disagreement": 0.011133744418990699
+  }
+]

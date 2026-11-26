@@ -1,0 +1,13 @@
+file,bag,topic,bag_time_ns,stamp_ns,frame_id,offset_s,height,width
+cam0_0000_00010.003.png,/project/work/data/bag_keble02,/alphasense_driver_ros/cam0/debayered/image/compressed,1710255667036226561,1710255666947755608,cam0_sensor_frame,10.002958208,1080,1440
+cam0_0001_00035.009.png,/project/work/data/bag_keble02,/alphasense_driver_ros/cam0/debayered/image/compressed,1710255692042753445,1710255691947637737,cam0_sensor_frame,35.009485092,1080,1440
+cam0_0002_00060.058.png,/project/work/data/bag_keble02,/alphasense_driver_ros/cam0/debayered/image/compressed,1710255717091570560,1710255716997508346,cam0_sensor_frame,60.058302207,1080,1440
+cam0_0003_00085.117.png,/project/work/data/bag_keble02,/alphasense_driver_ros/cam0/debayered/image/compressed,1710255742150500529,1710255742047344649,cam0_sensor_frame,85.117232176,1080,1440
+cam0_0004_00110.160.png,/project/work/data/bag_keble02,/alphasense_driver_ros/cam0/debayered/image/compressed,1710255767192842381,1710255767097155023,cam0_sensor_frame,110.159574028,1080,1440
+cam0_0005_00135.162.png,/project/work/data/bag_keble02,/alphasense_driver_ros/cam0/debayered/image/compressed,1710255792195321514,1710255792096980428,cam0_sensor_frame,135.162053161,1080,1440
+cam0_0006_00160.206.png,/project/work/data/bag_keble02,/alphasense_driver_ros/cam0/debayered/image/compressed,1710255817239428055,1710255817146784994,cam0_sensor_frame,160.206159702,1080,1440
+cam0_0007_00185.254.png,/project/work/data/bag_keble02,/alphasense_driver_ros/cam0/debayered/image/compressed,1710255842287523642,1710255842196505052,cam0_sensor_frame,185.254255289,1080,1440
+cam0_0008_00210.256.png,/project/work/data/bag_keble02,/alphasense_driver_ros/cam0/debayered/image/compressed,1710255867289716832,1710255867196234698,cam0_sensor_frame,210.256448479,1080,1440
+cam0_0009_00235.315.png,/project/work/data/bag_keble02,/alphasense_driver_ros/cam0/debayered/image/compressed,1710255892348127187,1710255892245998550,cam0_sensor_frame,235.314858834,1080,1440
+cam0_0010_00260.354.png,/project/work/data/bag_keble02,/alphasense_driver_ros/cam0/debayered/image/compressed,1710255917387187389,1710255917295729265,cam0_sensor_frame,260.353919036,1080,1440
+cam0_0011_00285.400.png,/project/work/data/bag_keble02,/alphasense_driver_ros/cam0/debayered/image/compressed,1710255942432814261,1710255942345492952,cam0_sensor_frame,285.399545908,1080,1440

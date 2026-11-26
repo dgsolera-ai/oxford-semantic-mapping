@@ -1,0 +1,41 @@
+{
+  "model": "nvidia/segformer-b0-finetuned-cityscapes-1024-1024",
+  "model_path": "/project/work/models/segformer-b0-cityscapes",
+  "revision": "21b3847fae21ddee674abd31129307b6a1235bd9",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "torch": "2.6.0+cu124",
+  "transformers": "4.46.3",
+  "python": "3.12.3",
+  "opencv": "4.6.0",
+  "input_size": [
+    1024,
+    768
+  ],
+  "precision": "float32",
+  "warmup": 5,
+  "images": 12,
+  "repeats": 3,
+  "confidence_threshold": 0.0,
+  "camera": "cam0",
+  "balance": 0.0,
+  "peak_allocated_mib": 474.9716796875,
+  "timing_scope": "preprocessing + transfer + inference + logits resize + argmax + CPU labels; synchronized CUDA; total adds rectification/backprojection; excludes disk, warmup, model load and ROS transport",
+  "accuracy_note": "Disagreement is NOT accuracy or ground-truth IoU.",
+  "modes": {
+    "raw": {
+      "samples": 36,
+      "mean_ms": 75.90933024998965,
+      "median_ms": 72.95325299998012,
+      "p95_ms": 94.14197474998787,
+      "throughput_fps": 13.173611158295476
+    },
+    "rectified": {
+      "samples": 36,
+      "mean_ms": 77.78700661111455,
+      "median_ms": 76.40047249998361,
+      "p95_ms": 90.33418650000158,
+      "throughput_fps": 12.85561745548794
+    }
+  }
+}

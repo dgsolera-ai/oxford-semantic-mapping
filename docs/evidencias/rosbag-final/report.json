@@ -1,0 +1,223 @@
+{
+  "source_bag": "/project/outputs/validacion/rosbag/excerpt",
+  "excerpt_offset_s": 0.0,
+  "input_frames": 40,
+  "received_labels": 40,
+  "playback_rate": 0.25,
+  "device": "cuda",
+  "model": "nvidia/segformer-b0-finetuned-cityscapes-1024-1024",
+  "revision": "21b3847fae21ddee674abd31129307b6a1235bd9",
+  "status": "PASS",
+  "checks": [
+    "original acquisition timestamps",
+    "original frame_id",
+    "1440x1080",
+    "mono8",
+    "row stride",
+    "byte count",
+    "class range",
+    "no duplicates"
+  ],
+  "received": [
+    {
+      "stamp_ns": 1710255686947662952,
+      "frame_id": "cam0_sensor_frame",
+      "labeled_fraction": 0.7864936985596708
+    },
+    {
+      "stamp_ns": 1710255686997662752,
+      "frame_id": "cam0_sensor_frame",
+      "labeled_fraction": 0.7977269804526749
+    },
+    {
+      "stamp_ns": 1710255687047662552,
+      "frame_id": "cam0_sensor_frame",
+      "labeled_fraction": 0.7916981738683128
+    },
+    {
+      "stamp_ns": 1710255687097662252,
+      "frame_id": "cam0_sensor_frame",
+      "labeled_fraction": 0.7922794495884774
+    },
+    {
+      "stamp_ns": 1710255687147662052,
+      "frame_id": "cam0_sensor_frame",
+      "labeled_fraction": 0.8056204989711934
+    },
+    {
+      "stamp_ns": 1710255687197661852,
+      "frame_id": "cam0_sensor_frame",
+      "labeled_fraction": 0.8114711934156379
+    },
+    {
+      "stamp_ns": 1710255687247661652,
+      "frame_id": "cam0_sensor_frame",
+      "labeled_fraction": 0.8060693158436214
+    },
+    {
+      "stamp_ns": 1710255687297661352,
+      "frame_id": "cam0_sensor_frame",
+      "labeled_fraction": 0.779551183127572
+    },
+    {
+      "stamp_ns": 1710255687347661152,
+      "frame_id": "cam0_sensor_frame",
+      "labeled_fraction": 0.7989017489711934
+    },
+    {
+      "stamp_ns": 1710255687397660952,
+      "frame_id": "cam0_sensor_frame",
+      "labeled_fraction": 0.8030214763374486
+    },
+    {
+      "stamp_ns": 1710255687447660652,
+      "frame_id": "cam0_sensor_frame",
+      "labeled_fraction": 0.8074633487654321
+    },
+    {
+      "stamp_ns": 1710255687497660452,
+      "frame_id": "cam0_sensor_frame",
+      "labeled_fraction": 0.7988271604938272
+    },
+    {
+      "stamp_ns": 1710255687547660152,
+      "frame_id": "cam0_sensor_frame",
+      "labeled_fraction": 0.787195859053498
+    },
+    {
+      "stamp_ns": 1710255687597659952,
+      "frame_id": "cam0_sensor_frame",
+      "labeled_fraction": 0.7836355452674897
+    },
+    {
+      "stamp_ns": 1710255687647659752,
+      "frame_id": "cam0_sensor_frame",
+      "labeled_fraction": 0.7953832304526749
+    },
+    {
+      "stamp_ns": 1710255687697659552,
+      "frame_id": "cam0_sensor_frame",
+      "labeled_fraction": 0.7850919495884774
+    },
+    {
+      "stamp_ns": 1710255687747659352,
+      "frame_id": "cam0_sensor_frame",
+      "labeled_fraction": 0.7883018261316872
+    },
+    {
+      "stamp_ns": 1710255687797659052,
+      "frame_id": "cam0_sensor_frame",
+      "labeled_fraction": 0.7889544753086419
+    },
+    {
+      "stamp_ns": 1710255687847658852,
+      "frame_id": "cam0_sensor_frame",
+      "labeled_fraction": 0.7941120113168725
+    },
+    {
+      "stamp_ns": 1710255687897656437,
+      "frame_id": "cam0_sensor_frame",
+      "labeled_fraction": 0.8163798868312757
+    },
+    {
+      "stamp_ns": 1710255687947656237,
+      "frame_id": "cam0_sensor_frame",
+      "labeled_fraction": 0.8160718878600823
+    },
+    {
+      "stamp_ns": 1710255687997656037,
+      "frame_id": "cam0_sensor_frame",
+      "labeled_fraction": 0.7951073816872428
+    },
+    {
+      "stamp_ns": 1710255688047655737,
+      "frame_id": "cam0_sensor_frame",
+      "labeled_fraction": 0.7976858281893004
+    },
+    {
+      "stamp_ns": 1710255688097655537,
+      "frame_id": "cam0_sensor_frame",
+      "labeled_fraction": 0.7873032407407408
+    },
+    {
+      "stamp_ns": 1710255688147655237,
+      "frame_id": "cam0_sensor_frame",
+      "labeled_fraction": 0.7780324074074074
+    },
+    {
+      "stamp_ns": 1710255688197655137,
+      "frame_id": "cam0_sensor_frame",
+      "labeled_fraction": 0.7896444187242798
+    },
+    {
+      "stamp_ns": 1710255688247654937,
+      "frame_id": "cam0_sensor_frame",
+      "labeled_fraction": 0.8058616255144033
+    },
+    {
+      "stamp_ns": 1710255688297654637,
+      "frame_id": "cam0_sensor_frame",
+      "labeled_fraction": 0.8057793209876544
+    },
+    {
+      "stamp_ns": 1710255688347654437,
+      "frame_id": "cam0_sensor_frame",
+      "labeled_fraction": 0.811957304526749
+    },
+    {
+      "stamp_ns": 1710255688397654137,
+      "frame_id": "cam0_sensor_frame",
+      "labeled_fraction": 0.8176626800411523
+    },
+    {
+      "stamp_ns": 1710255688447653937,
+      "frame_id": "cam0_sensor_frame",
+      "labeled_fraction": 0.8262422839506173
+    },
+    {
+      "stamp_ns": 1710255688497653637,
+      "frame_id": "cam0_sensor_frame",
+      "labeled_fraction": 0.8261188271604938
+    },
+    {
+      "stamp_ns": 1710255688547653437,
+      "frame_id": "cam0_sensor_frame",
+      "labeled_fraction": 0.8113831018518518
+    },
+    {
+      "stamp_ns": 1710255688597653237,
+      "frame_id": "cam0_sensor_frame",
+      "labeled_fraction": 0.8098006687242798
+    },
+    {
+      "stamp_ns": 1710255688647652937,
+      "frame_id": "cam0_sensor_frame",
+      "labeled_fraction": 0.8392920524691359
+    },
+    {
+      "stamp_ns": 1710255688697652837,
+      "frame_id": "cam0_sensor_frame",
+      "labeled_fraction": 0.8207992541152264
+    },
+    {
+      "stamp_ns": 1710255688747652537,
+      "frame_id": "cam0_sensor_frame",
+      "labeled_fraction": 0.8186168981481482
+    },
+    {
+      "stamp_ns": 1710255688797652337,
+      "frame_id": "cam0_sensor_frame",
+      "labeled_fraction": 0.8202340534979424
+    },
+    {
+      "stamp_ns": 1710255688847652037,
+      "frame_id": "cam0_sensor_frame",
+      "labeled_fraction": 0.819613554526749
+    },
+    {
+      "stamp_ns": 1710255688897651837,
+      "frame_id": "cam0_sensor_frame",
+      "labeled_fraction": 0.8288065843621399
+    }
+  ]
+}
