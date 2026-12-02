@@ -25,9 +25,11 @@ semantic_mapping/            paquete ROS 2 (ament_python)
 ├── semantic_mapping/
 │   ├── segmentation_node.py      Parte 1 · segmentación de imágenes
 │   ├── projection.py             Parte 2 · proyección cámara-LiDAR (librería)
-│   └── semantic_mapper_node.py   Parte 3 · integración y mapa 3D
-├── launch/semantic_map.launch.py
-├── config/                  clases, colores y parámetros
+│   ├── semantic_mapper_node.py   Parte 3 · integración y mapa 3D (nodo)
+│   ├── geometry.py               Parte 3 · transformaciones y etiquetado de una nube
+│   └── voxel_map.py              Parte 3 · mapa de vóxeles con votación
+├── launch/semantic_map.launch.py segmentación + mapa + RViz
+├── config/                  clases, colores, parámetros y vista de RViz
 └── test/
 scripts/                     descarga de datos y ejecución con un comando
 docs/                        figuras y notas para la memoria
@@ -50,8 +52,6 @@ bash scripts/setup_segmentation.sh cuda
 bash scripts/run_segmentation.sh /ruta/a/la/rosbag 0.25 cuda
 ```
 
-El nodo de mapa global y `scripts/run.sh` siguen siendo el esqueleto de la parte 3;
-la implementación de la parte 1 no completa por sí sola la demo 3D del grupo.
 
 ## Requisitos
 
@@ -77,11 +77,16 @@ Práctica I: `~/ros2_ws/1710255615_2024-03-12-15-00-16`.
 
 ## Ejecución (un único comando)
 
+Dentro del contenedor, después de `bash scripts/setup_segmentation.sh cuda` (modelo) y
+con el `oxford_spires.yaml` de rko_lio de la Práctica I en `~/ros2_ws/`:
+
 ```bash
-./scripts/run.sh data/bag/<secuencia>
+./scripts/run.sh ~/ros2_ws/1710255615_2024-03-12-15-00-16          # [RATE=0.5] [cuda|cpu]
 ```
 
-En otra terminal, RViz con el tópico `/semantic_map`.
+Lanza rko_lio, la segmentación, el mapa semántico y RViz (vista ya configurada con
+`/semantic_map`), reproduce la bag y guarda el mapa en `outputs/<fecha>/semantic_map.ply`
+(+ `.npz` y `_stats.json`). Detalles en [docs/parte3.md](docs/parte3.md).
 
 ## Parte 2 · Proyección cámara-LiDAR
 
@@ -112,6 +117,25 @@ python3 -m pytest semantic_mapping/test/test_projection.py -v     # 6 tests
 python3 scripts/extract_pair.py ~/ros2_ws/1710255615_2024-03-12-15-00-16 30 data/pair
 python3 scripts/overlay_pair.py data/pair data/calibration cam0   # genera data/pair/overlay.png
 ```
+
+## Parte 3 · Integración en ROS 2 y mapa 3D
+
+`semantic_mapper_node` sincroniza la nube corregida de rko_lio (`/rko_lio/deskewed_scan`,
+frame `base`) con `/semantic/labels`. Pasa los puntos al LiDAR en el instante de la foto
+(compensa el movimiento entre las dos medidas con TF) y los etiqueta con la Parte 2.
+Después acumula los votos de clase en un mapa de vóxeles de 10 cm en `odom`.
+
+| Interfaz | Tipo |
+| --- | --- |
+| `/semantic_map` (salida, *transient local*) | `sensor_msgs/PointCloud2` x y z rgb label |
+| `/semantic/labeled_scan` (salida) | `sensor_msgs/PointCloud2`, última nube etiquetada |
+| `/semantic_mapper_node/save_map` | `std_srvs/Trigger` → PLY + NPZ + JSON |
+
+- [Arquitectura, algoritmo, ejecución y parámetros](docs/parte3.md).
+- Pruebas: `python3 -m pytest semantic_mapping/test/test_mapping.py -v` (14 tests, sin ROS).
+- Prueba por ROS sin bag ni GPU: `python3 scripts/smoke_mapper.py data/calibration`.
+- **[Guía de comprobación del sistema completo con la bag](docs/comprobacion.md)** (partes 1, 2 y 3).
+  [Prompt para hacerla con Claude Code](docs/prompt_comprobacion.md).
 
 ## Equipo
 
