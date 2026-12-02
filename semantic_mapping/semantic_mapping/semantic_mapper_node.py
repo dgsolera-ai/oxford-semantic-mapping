@@ -172,7 +172,7 @@ class SemanticMapperNode(Node):
 
         self.stats = {'pairs': 0, 'skipped_no_tf': 0, 'no_motion_compensation': 0,
                       'points_in': 0, 'points_observed': 0, 'time_ms': []}
-        self._last_published_size = -1
+        self._map_changed = False          # True cuando entra una nube nueva y aun no se ha publicado
         self._last_stamp = None
         self.get_logger().info(
             f'semantic_mapper_node listo: {p("cloud_topic")} + {p("labels_topic")} '
@@ -250,6 +250,7 @@ class SemanticMapperNode(Node):
 
         # 4. Votación en el mapa
         self.map.integrate(points_map, labels, observed)
+        self._map_changed = True
 
         self.scan_pub.publish(make_cloud(points_map[observed], labels[observed], self.colors,
                                          map_frame, cloud_msg.header.stamp))
@@ -271,14 +272,14 @@ class SemanticMapperNode(Node):
 
     # ---------------------------------------------------------- publicación
     def publish_map(self):
-        if len(self.map) == 0 or len(self.map) == self._last_published_size:
+        if len(self.map) == 0 or not self._map_changed:
             return
         points, labels, _ = self.map.select(self._param('min_votes'),
                                             self._param('publish_unlabeled'))
         stamp = self._last_stamp or self.get_clock().now().to_msg()
         self.map_pub.publish(make_cloud(points, labels, self.colors,
                                         self._param('map_frame'), stamp))
-        self._last_published_size = len(self.map)
+        self._map_changed = False
 
     def save(self):
         # Con tiempo simulado el timer se para al acabar la bag: publicamos el mapa final aquí

@@ -113,7 +113,6 @@ def main():
             spin_for(0.5)                     # la primera vez espera 1 s a la TF base->pandar
 
         assert mapper.stats['pairs'] >= 3, f'Solo se procesaron {mapper.stats["pairs"]} parejas'
-        maps.clear()
         spin_for(2.0)
         assert maps, 'No llega /semantic_map'
         m = point_cloud2.read_points(maps[-1], field_names=('x', 'y', 'z', 'label'))
