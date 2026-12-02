@@ -5,7 +5,7 @@ etiqueta cada punto con projection.py (Parte 2), lo coloca en el mapa con
 la pose de rko_lio y decide la clase final por votación entre vistas.
 
 Interfaz:
-  entradas:  /rko_lio/deskewed_scan  sensor_msgs/PointCloud2 (frame `base` de rko_lio)
+  entradas:  /rko_lio/frame  sensor_msgs/PointCloud2 (frame `base` de rko_lio)
              /semantic/labels        sensor_msgs/Image mono8 (cabecera de la cámara)
              TF  odom -> base        (lo publica rko_lio)
              TF  base -> pandar      (si no existe se usa T_base_lidar de sensor.yaml)
@@ -108,7 +108,7 @@ class SemanticMapperNode(Node):
         super().__init__('semantic_mapper_node')
         share = get_package_share_directory('semantic_mapping')
         defaults = {
-            'cloud_topic': '/rko_lio/deskewed_scan',
+            'cloud_topic': '/rko_lio/frame',
             'labels_topic': '/semantic/labels',
             'map_topic': '/semantic_map',
             'labeled_scan_topic': '/semantic/labeled_scan',

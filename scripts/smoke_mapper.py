@@ -6,7 +6,7 @@ Se ejecuta dentro del contenedor, después de compilar (source install/setup.bas
 
 Crea el semantic_mapper_node de verdad y otro nodo que hace de rko_lio + segmentación:
   - TF odom -> base: la base en (100, 50, 0) del mapa.
-  - Nube en el frame base (como /rko_lio/deskewed_scan):
+  - Nube en el frame base (como /rko_lio/frame):
       una pared 10 m por delante (x = 10) y otra 10 m por detrás (x = -10).
   - Imagen de clases 1440x1080 (como /semantic/labels) partida en cuadrantes:
       arriba-izquierda = 1 (edificio), arriba-derecha = 2 (vegetación), abajo = 3 (suelo).
@@ -76,7 +76,7 @@ def main():
     mapper = SemanticMapperNode()
     probe = Node('smoke_mapper_probe')
     tf_pub = TransformBroadcaster(probe)
-    cloud_pub = probe.create_publisher(PointCloud2, '/rko_lio/deskewed_scan', 10)
+    cloud_pub = probe.create_publisher(PointCloud2, '/rko_lio/frame', 10)
     labels_pub = probe.create_publisher(Image, '/semantic/labels', 10)
     maps = []
     probe.create_subscription(PointCloud2, '/semantic_map', maps.append, 1)

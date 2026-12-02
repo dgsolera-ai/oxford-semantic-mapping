@@ -20,7 +20,7 @@ segmentation_node:
 semantic_mapper_node:
   ros__parameters:
     use_sim_time: true
-    cloud_topic: /rko_lio/deskewed_scan   # nube corregida de rko_lio (frame base), publish_deskewed_scan:=true
+    cloud_topic: /rko_lio/frame   # nube corregida de rko_lio (frame base), publish_deskewed_scan:=true
     labels_topic: /semantic/labels
     map_topic: /semantic_map
     labeled_scan_topic: /semantic/labeled_scan
