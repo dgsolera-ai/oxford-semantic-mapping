@@ -28,7 +28,6 @@ import numpy as np
 import rclpy
 import yaml
 from ament_index_python.packages import get_package_share_directory
-from message_filters import ApproximateTimeSynchronizer, Subscriber
 from rclpy.duration import Duration
 from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
@@ -82,6 +81,11 @@ def cloud_to_xyz(msg):
     return np.asarray(xyz, np.float64).reshape(-1, 3)
 
 
+def stamp_ns(msg):
+    """Hora de la cabecera de un mensaje, en nanosegundos (entero)."""
+    return Time.from_msg(msg.header.stamp).nanoseconds
+
+
 def make_cloud(points, labels, colors, frame_id, stamp):
     """(N, 3) + clases -> sensor_msgs/PointCloud2 con x y z rgb label."""
     data = np.empty(len(points), _CLOUD_DTYPE)
@@ -121,7 +125,7 @@ class SemanticMapperNode(Node):
             'camera': 'cam0',
             'classes_file': os.path.join(share, 'config', 'classes.yaml'),
             'sync_slop': 0.10,              # s: diferencia máxima nube-imagen
-            'sync_queue_size': 30,          # tolera la latencia de la segmentación
+            'sync_queue_size': 30,          # imágenes de clases guardadas para emparejar
             'tf_timeout': 0.20,             # s
             'min_range': 1.5,               # m: quita el propio equipo / operador
             'max_range': 40.0,              # m: lejos la proyección es poco fiable
@@ -154,12 +158,16 @@ class SemanticMapperNode(Node):
                                reliability=ReliabilityPolicy.BEST_EFFORT)
         labels_qos = QoSProfile(history=HistoryPolicy.KEEP_LAST, depth=10,
                                 reliability=ReliabilityPolicy.RELIABLE)
-        self.cloud_sub = Subscriber(self, PointCloud2, p('cloud_topic'), qos_profile=cloud_qos)
-        self.labels_sub = Subscriber(self, Image, p('labels_topic'), qos_profile=labels_qos)
-        self.sync = ApproximateTimeSynchronizer([self.cloud_sub, self.labels_sub],
-                                                queue_size=p('sync_queue_size'),
-                                                slop=p('sync_slop'))
-        self.sync.registerCallback(self.on_pair)
+        # Emparejamiento propio: a cada nube le damos la imagen de clases con la hora más
+        # cercana (ver _match). Sustituye a ApproximateTimeSynchronizer, que emparejaba en
+        # cuanto llegaba un mensaje y, como la segmentación tarda más que rko_lio, cogía
+        # una imagen anterior a la buena (50-90 ms de diferencia en vez de < 25 ms).
+        self._labels = []               # [(hora_ns, imagen de clases)], en orden de hora
+        self._pending_clouds = []       # nubes que esperan a que llegue su imagen
+        self.cloud_sub = self.create_subscription(PointCloud2, p('cloud_topic'),
+                                                  self.on_cloud, cloud_qos)
+        self.labels_sub = self.create_subscription(Image, p('labels_topic'),
+                                                   self.on_labels, labels_qos)
 
         # El mapa se publica "latched": RViz lo recibe aunque se abra más tarde
         map_qos = QoSProfile(history=HistoryPolicy.KEEP_LAST, depth=1,
@@ -170,7 +178,8 @@ class SemanticMapperNode(Node):
         self.timer = self.create_timer(p('publish_period'), self.publish_map)
         self.save_srv = self.create_service(Trigger, '~/save_map', self.on_save)
 
-        self.stats = {'pairs': 0, 'skipped_no_tf': 0, 'no_motion_compensation': 0,
+        self.stats = {'clouds_in': 0, 'pairs': 0, 'skipped_no_tf': 0,
+                      'no_motion_compensation': 0, 'no_label': 0,
                       'points_in': 0, 'points_observed': 0, 'time_ms': []}
         self._map_changed = False          # True cuando entra una nube nueva y aun no se ha publicado
         self._last_stamp = None
@@ -208,6 +217,39 @@ class SemanticMapperNode(Node):
         self._cloud_to_lidar[cloud_frame] = T
         return T
 
+    # ------------------------------------------------------- emparejamiento
+    def on_labels(self, msg):
+        self._labels.append((stamp_ns(msg), msg))
+        del self._labels[:-self._param('sync_queue_size')]   # solo las más recientes
+        self._match()
+
+    def on_cloud(self, msg):
+        self.stats['clouds_in'] += 1
+        self._pending_clouds.append(msg)
+        self._match()
+
+    def _match(self):
+        """Empareja cada nube pendiente con la imagen de clases de hora más cercana.
+
+        Las imágenes llegan en orden de hora. Mientras no haya llegado ninguna imagen
+        posterior a la nube, la más cercana puede estar todavía en camino (la
+        segmentación tarda), así que la nube espera.
+        """
+        slop_ns = int(self._param('sync_slop') * 1e9)
+        while self._pending_clouds and self._labels:
+            cloud = self._pending_clouds[0]
+            t_cloud = stamp_ns(cloud)
+            if self._labels[-1][0] < t_cloud:
+                break                              # su imagen aún no ha llegado: esperar
+            self._pending_clouds.pop(0)
+            t_label, labels = min(self._labels, key=lambda item: abs(item[0] - t_cloud))
+            if abs(t_label - t_cloud) <= slop_ns:
+                self.on_pair(cloud, labels)
+            else:
+                self.stats['no_label'] += 1        # ninguna imagen lo bastante cerca
+        # Si la segmentación se para, no acumular nubes sin fin
+        del self._pending_clouds[:-self._param('sync_queue_size')]
+
     # ------------------------------------------------------------ callback
     def on_pair(self, cloud_msg, labels_msg):
         start = time.perf_counter()
@@ -236,9 +278,12 @@ class SemanticMapperNode(Node):
             self.get_logger().warn(f'Sin TF {map_frame} <- {cloud_frame}: {exc}',
                                    throttle_duration_sec=5.0)
             return
-        # 2. Pose del sensor en el instante de la foto (compensación de movimiento)
+        # 2. Pose del sensor en el instante de la foto (compensación de movimiento).
+        #    Sin esperar (timeout 0): si rko_lio aún no la ha publicado, la foto está a
+        #    menos de ~25 ms de la nube y vale la pose de la nube.
         try:
-            T_map_cloud_img = self._lookup(map_frame, cloud_frame, labels_msg.header.stamp)
+            T_map_cloud_img = self._lookup(map_frame, cloud_frame, labels_msg.header.stamp,
+                                           timeout=0.0)
         except TransformException:
             T_map_cloud_img = T_map_cloud
             self.stats['no_motion_compensation'] += 1
@@ -265,10 +310,11 @@ class SemanticMapperNode(Node):
             dt = abs((Time.from_msg(cloud_msg.header.stamp)
                       - Time.from_msg(labels_msg.header.stamp)).nanoseconds) * 1e-6
             self.get_logger().info(
-                f'parejas={s["pairs"]} vóxeles={len(self.map)} '
+                f'nubes={s["clouds_in"]} parejas={s["pairs"]} vóxeles={len(self.map)} '
                 f'puntos_en_foto={observed.mean():.0%} dt_nube_img={dt:.0f}ms '
                 f'proceso={elapsed:.0f}ms (media {np.mean(s["time_ms"]):.0f}ms) '
-                f'sin_tf={s["skipped_no_tf"]} sin_compensar={s["no_motion_compensation"]}')
+                f'sin_tf={s["skipped_no_tf"]} sin_compensar={s["no_motion_compensation"]} '
+                f'sin_imagen={s["no_label"]}')
 
     # ---------------------------------------------------------- publicación
     def publish_map(self):
@@ -290,9 +336,11 @@ class SemanticMapperNode(Node):
         extra = {
             'class_names': self.class_names,
             'camera': self._param('camera'),
+            'clouds_received': self.stats['clouds_in'],
             'pairs_processed': self.stats['pairs'],
             'pairs_skipped_no_tf': self.stats['skipped_no_tf'],
             'pairs_without_motion_compensation': self.stats['no_motion_compensation'],
+            'clouds_without_label': self.stats['no_label'],
             'points_in': self.stats['points_in'],
             'points_observed': self.stats['points_observed'],
             'time_ms_mean': float(np.mean(times)) if times else 0.0,

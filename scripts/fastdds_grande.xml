@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+  Configuración de Fast DDS (el middleware por defecto de ROS 2 Jazzy) para el proyecto.
+
+  Las nubes del LiDAR Hesai pesan más de 1 MB. Con la configuración por defecto, Fast DDS
+  pasa los mensajes entre procesos de la misma máquina por memoria compartida a trozos de
+  512 KB; las nubes no caben y, para quien las pide "sin garantía" (BEST_EFFORT, como
+  rko_lio), se perdían ~85 %. Con trozos de 64 MB llega cada nube entera (medido: 5,0 nubes/s
+  a x0,5, todas).
+
+  Uso: export FASTRTPS_DEFAULT_PROFILES_FILE=<ruta a este fichero>   (run.sh ya lo hace)
+-->
+<profiles xmlns="http://www.eprosima.com/XMLSchemas/fastRTPS_Profiles">
+  <transport_descriptors>
+    <transport_descriptor>
+      <transport_id>memoria_compartida_grande</transport_id>
+      <type>SHM</type>
+      <segment_size>67108864</segment_size>
+    </transport_descriptor>
+    <transport_descriptor>
+      <transport_id>udp</transport_id>
+      <type>UDPv4</type>
+    </transport_descriptor>
+  </transport_descriptors>
+  <participant profile_name="por_defecto" is_default_profile="true">
+    <rtps>
+      <userTransports>
+        <transport_id>memoria_compartida_grande</transport_id>
+        <transport_id>udp</transport_id>
+      </userTransports>
+      <useBuiltinTransports>false</useBuiltinTransports>
+    </rtps>
+  </participant>
+</profiles>

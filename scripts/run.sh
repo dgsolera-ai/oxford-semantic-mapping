@@ -34,6 +34,10 @@ test -f "$MODEL/config.json" || { echo 'Falta el modelo: bash scripts/setup_segm
 cd "$REPO"
 test -f data/calibration/sensor.yaml || bash scripts/download_data.sh
 
+# Fast DDS con memoria compartida grande: sin esto rko_lio pierde ~85 % de las nubes
+# (ver scripts/fastdds_grande.xml). Lo heredan todos los procesos que lanza este script.
+export FASTRTPS_DEFAULT_PROFILES_FILE="${FASTRTPS_DEFAULT_PROFILES_FILE:-$REPO/scripts/fastdds_grande.xml}"
+
 # --------------------------------------------------------------------- compilar
 source /opt/ros/jazzy/setup.bash
 export PYTHONPATH="$DEPS:${PYTHONPATH:-}"

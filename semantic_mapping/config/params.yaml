@@ -31,7 +31,7 @@ semantic_mapper_node:
     calibration_dir: data/calibration   # sensor.yaml + cam-lidar-imu.yaml (scripts/download_data.sh)
     camera: cam0                       # cam0 delantera, cam1 izquierda, cam2 derecha
     sync_slop: 0.10                    # s, diferencia máxima entre nube e imagen de clases
-    sync_queue_size: 30                # mensajes en cola (latencia de la segmentación)
+    sync_queue_size: 30                # imágenes de clases guardadas para emparejar (1,5 s a 20 Hz)
     tf_timeout: 0.20                   # s
     min_range: 1.5                     # m, descarta el equipo y al operador
     max_range: 40.0                    # m
