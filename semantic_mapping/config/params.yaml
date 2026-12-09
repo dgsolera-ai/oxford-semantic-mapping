@@ -20,9 +20,24 @@ segmentation_node:
 semantic_mapper_node:
   ros__parameters:
     use_sim_time: true
-    cloud_topic: /rko_lio/frame
+    cloud_topic: /rko_lio/frame   # nube corregida de rko_lio (frame base), publish_deskewed_scan:=true
     labels_topic: /semantic/labels
-    map_frame: odom
-    voxel_size: 0.10               # metros
+    map_topic: /semantic_map
+    labeled_scan_topic: /semantic/labeled_scan
+    map_frame: odom                    # odom_frame de rko_lio
+    lidar_frame: pandar                # frame de /hesai/pandar; base->pandar por TF o sensor.yaml
+    base_to_lidar_t_xyz_q_xyzw: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]   # ceros = TF o sensor.yaml
+    voxel_size: 0.10                   # metros
     calibration_dir: data/calibration   # sensor.yaml + cam-lidar-imu.yaml (scripts/download_data.sh)
     camera: cam0                       # cam0 delantera, cam1 izquierda, cam2 derecha
+    sync_slop: 0.10                    # s, diferencia máxima entre nube e imagen de clases
+    sync_queue_size: 30                # imágenes de clases guardadas para emparejar (1,5 s a 20 Hz)
+    tf_timeout: 0.20                   # s
+    min_range: 1.5                     # m, descarta el equipo y al operador
+    max_range: 40.0                    # m
+    min_votes: 1                       # votos mínimos para dar clase a un vóxel
+    publish_unlabeled: true            # publicar también vóxeles sin clase (gris)
+    publish_period: 2.0                # s (el mapa completo pesa; no publicar más a menudo)
+    save_path: outputs/semantic_map.ply   # + .npz y _stats.json (servicio ~/save_map)
+    save_on_shutdown: true
+    log_every_n: 20
