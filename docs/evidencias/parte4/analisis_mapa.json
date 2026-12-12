@@ -1,0 +1,171 @@
+{
+  "run_dir": "/home/claude/w/Paulino/outputs/20261209-113551",
+  "voxel_size": 0.1,
+  "clases": {
+    "n_total": 3236503,
+    "n_votado": 2073182,
+    "sin_votos": 1163321,
+    "coincide_con_json": true
+  },
+  "confianza_votos": {
+    "confianza_media": 0.9508854694999372,
+    "confianza_mediana": 1.0,
+    "pct_confianza_1": 80.44609686944996,
+    "pct_confianza_menor_0_6": 3.8151016167418006,
+    "votos_media": 27.352894728972178,
+    "votos_mediana": 8.0,
+    "votos_p95": 112.0,
+    "votos_max": 1170,
+    "pct_un_voto": 5.568300322885304,
+    "pct_menos_de_5_votos": 36.69055587015515,
+    "confianza_por_tramo_de_votos": {
+      "1": {
+        "voxeles": 115441,
+        "confianza_media": 1.0
+      },
+      "2": {
+        "voxeles": 401107,
+        "confianza_media": 0.9966318214341809
+      },
+      "3-4": {
+        "voxeles": 244114,
+        "confianza_media": 0.9584586163295291
+      },
+      "5-9": {
+        "voxeles": 295183,
+        "confianza_media": 0.9473437153245102
+      },
+      "10-49": {
+        "voxeles": 684385,
+        "confianza_media": 0.9305660905217187
+      },
+      "50+": {
+        "voxeles": 332952,
+        "confianza_media": 0.9181000233661635
+      }
+    },
+    "voxeles_con_empate": 29482,
+    "pct_con_empate": 1.4220652118337898,
+    "voxeles_disputados": 405388,
+    "pct_disputados": 19.553903130550044,
+    "pares_mas_disputados": [
+      {
+        "ganadora": "suelo",
+        "segunda": "vegetacion",
+        "voxeles": 94541
+      },
+      {
+        "ganadora": "edificio",
+        "segunda": "sin_clase",
+        "voxeles": 65065
+      },
+      {
+        "ganadora": "edificio",
+        "segunda": "vegetacion",
+        "voxeles": 51502
+      },
+      {
+        "ganadora": "vegetacion",
+        "segunda": "suelo",
+        "voxeles": 50986
+      },
+      {
+        "ganadora": "edificio",
+        "segunda": "suelo",
+        "voxeles": 35629
+      }
+    ],
+    "confianza_media_por_clase": {
+      "sin_clase": 0.7616472977290255,
+      "edificio": 0.9689151132375837,
+      "vegetacion": 0.8526883260364361,
+      "suelo": 0.9515568193109967,
+      "persona": 0.6851545797147716,
+      "vehiculo": 0.9326611204018599
+    }
+  },
+  "min_votes": {
+    "1": {
+      "voxeles_con_clase": 2073182,
+      "pct_del_total": 64.0562360053428,
+      "perdidos_vs_k1": 0,
+      "reparto_pct": {
+        "sin_clase": 1.1704712852031323,
+        "edificio": 57.06450277882019,
+        "vegetacion": 8.216692986915765,
+        "suelo": 33.01422644032217,
+        "persona": 0.052238539597584774,
+        "vehiculo": 0.481867969141156
+      },
+      "confianza_media": 0.9508854694999372
+    },
+    "2": {
+      "voxeles_con_clase": 1957741,
+      "pct_del_total": 60.48939240902913,
+      "perdidos_vs_k1": 115441,
+      "reparto_pct": {
+        "sin_clase": 1.1120980763032495,
+        "edificio": 56.256930819756036,
+        "vegetacion": 7.965609342604563,
+        "suelo": 34.16999490739582,
+        "persona": 0.05199870667263954,
+        "vehiculo": 0.4433681472676927
+      },
+      "confianza_media": 0.9479893609158817
+    },
+    "3": {
+      "voxeles_con_clase": 1556634,
+      "pct_del_total": 48.09617046546844,
+      "perdidos_vs_k1": 516548,
+      "reparto_pct": {
+        "sin_clase": 0.9777507108286212,
+        "edificio": 56.662002757231306,
+        "vegetacion": 8.374993736485262,
+        "suelo": 33.515392828371986,
+        "persona": 0.052356559088392006,
+        "vehiculo": 0.41750340799442903
+      },
+      "confianza_media": 0.9354553732147819
+    },
+    "5": {
+      "voxeles_con_clase": 1312520,
+      "pct_del_total": 40.55364694548406,
+      "perdidos_vs_k1": 760662,
+      "reparto_pct": {
+        "sin_clase": 0.7712644378752324,
+        "edificio": 56.272513942644686,
+        "vegetacion": 8.145552067778015,
+        "suelo": 34.34820040837473,
+        "persona": 0.05592295736445921,
+        "vehiculo": 0.40654618596288056
+      },
+      "confianza_media": 0.9311770279783562
+    }
+  },
+  "pasada": {
+    "clouds_received": 3006,
+    "pairs_processed": 3005,
+    "pairs_without_motion_compensation": 111,
+    "points_in": 173132184,
+    "points_observed": 56707529,
+    "time_ms_mean": 29.168320767721966,
+    "time_ms_p95": 38.56636100008468,
+    "pct_puntos_en_foto": 32.75389225148341
+  },
+  "plano_suelo": {
+    "voxeles_suelo": 521712,
+    "min_votes": 3,
+    "a_dz_dx": 0.12982180439825092,
+    "b_dz_dy": 0.05217479120020424,
+    "inclinacion_grados": 7.9647740745330955,
+    "residuo_std_m": 0.8289586603515817,
+    "residuo_p5_p95_m": [
+      -0.9706664983323644,
+      0.8256127718704519
+    ],
+    "z_p5_p95_m": [
+      -12.150490755640515,
+      -2.1365695131970224
+    ]
+  }
+}
