@@ -1,6 +1,6 @@
 # Parte 4 · Evaluación del mapa semántico 3D
 
-Responsable: Paulino Sanchiz Martínez. Borrador del 12 de diciembre de 2026.
+Responsable: Paulino Sanchiz Martínez. 13 de diciembre de 2026.
 
 Mide la calidad de la segmentación (Parte 1) y analiza el mapa que construye la Parte 3.
 No modifica el código de las partes 1, 2 y 3. Los números de este documento salen de
@@ -203,7 +203,14 @@ En la vista lateral el suelo sube de izquierda a derecha. Se ha ajustado un plan
 inclinación de **8,0°** respecto al plano horizontal del frame `odom`, con z entre -12,2 y -2,1 m (percentiles 5-95) y desviación del residuo de 0,83 m.
 
 Un patio universitario debería ser casi llano, así que esto apunta a un problema de la geometría y no de la segmentación. Hay dos causas posibles, sin distinguir: (a) el frame `odom` de rko_lio se inicializa con el primer escaneo (el log dice «Odometry map frame initialized with first lidar scan») y no está alineado con la gravedad, y (b) deriva vertical de la odometría. Habría que comparar con el desnivel real o con la trayectoria de referencia del dataset antes de afirmarlo. El residuo de 0,83 m mezcla además aceras, bordillos y fachadas clasificadas como suelo.
-No es un fallo de las partes 1-3 por sí mismo; conviene avisar al grupo.
+No es un fallo de las partes 1-3 por sí mismo.
+
+**Comprobación posterior.** Se repitió la pasada completa con `initialization_phase:=true`, que
+alinea `odom` con la gravedad usando la IMU al arrancar. rko_lio estimó una inclinación inicial
+de 9,4°, pero la del suelo solo bajó a **5,7°** (z entre -2,4 y 4,6 m, p5-p95) y el reparto de
+clases cambió menos de un punto. La causa principal es, por tanto, la **deriva vertical de la
+odometría** (b), no el arranque. Los resultados de este documento siguen siendo los de la
+pasada `20261209-113551`.
 
 ---
 
@@ -212,7 +219,7 @@ No es un fallo de las partes 1-3 por sí mismo; conviene avisar al grupo.
 - No hay etiquetas en 3D: todo lo del mapa describe cómo se comporta la votación, no si las clases son correctas. La exactitud solo se mide en 2D (Tarea A), sobre 12 fotos de una sola secuencia.
 - La referencia la ha etiquetado una sola persona con polígonos gruesos; no se ha medido el acuerdo entre anotadores, así que parte de la confusión puede ser ruido de etiquetado.
 - Una sola secuencia (Keble College 02) y una sola pasada: no se ha medido la variación entre ejecuciones.
-- Los tiempos de la pasada (media 29 ms por nube) son de Joel y no se han vuelto a medir aquí.
+- Los tiempos de la pasada (media 29 ms por nube) salen de `semantic_map_stats.json` de la pasada completa del 9 de diciembre y no se han vuelto a medir aquí.
 
 ## 4. Reproducir
 

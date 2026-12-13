@@ -31,8 +31,8 @@ semantic_mapping/            paquete ROS 2 (ament_python)
 ├── launch/semantic_map.launch.py segmentación + mapa + RViz
 ├── config/                  clases, colores, parámetros y vista de RViz
 └── test/
-scripts/                     descarga de datos y ejecución con un comando
-docs/                        figuras y notas para la memoria
+scripts/                     descarga de datos, ejecución con un comando y evaluación (Parte 4)
+docs/                        documentación de cada parte, resultados y figuras
 ```
 
 ## Parte 1 · Segmentación (Carlos)
@@ -88,6 +88,9 @@ Lanza rko_lio, la segmentación, el mapa semántico y RViz (vista ya configurada
 `/semantic_map`), reproduce la bag y guarda el mapa en `outputs/<fecha>/semantic_map.ply`
 (+ `.npz` y `_stats.json`). Detalles en [docs/parte3.md](docs/parte3.md).
 
+`run.sh` activa también `scripts/fastdds_grande.xml` (`FASTRTPS_DEFAULT_PROFILES_FILE`):
+sin ese perfil, Fast DDS perdía ~85 % de las nubes del LiDAR por su tamaño (> 1 MB).
+
 ## Parte 2 · Proyección cámara-LiDAR
 
 `semantic_mapping/semantic_mapping/projection.py` calcula en qué píxel de la foto cae cada
@@ -120,9 +123,10 @@ python3 scripts/overlay_pair.py data/pair data/calibration cam0   # genera data/
 
 ## Parte 3 · Integración en ROS 2 y mapa 3D
 
-`semantic_mapper_node` sincroniza la nube corregida de rko_lio (`/rko_lio/deskewed_scan`,
-frame `base`) con `/semantic/labels`. Pasa los puntos al LiDAR en el instante de la foto
-(compensa el movimiento entre las dos medidas con TF) y los etiqueta con la Parte 2.
+`semantic_mapper_node` empareja cada nube corregida de rko_lio (`/rko_lio/frame`, frame
+`pandar`) con la imagen de `/semantic/labels` de hora más cercana (< 25 ms). Pasa los puntos
+al LiDAR en el instante de la foto (compensa el movimiento entre las dos medidas con TF) y
+los etiqueta con la Parte 2.
 Después acumula los votos de clase en un mapa de vóxeles de 10 cm en `odom`.
 
 | Interfaz | Tipo |
@@ -134,8 +138,19 @@ Después acumula los votos de clase en un mapa de vóxeles de 10 cm en `odom`.
 - [Arquitectura, algoritmo, ejecución y parámetros](docs/parte3.md).
 - Pruebas: `python3 -m pytest semantic_mapping/test/test_mapping.py -v` (14 tests, sin ROS).
 - Prueba por ROS sin bag ni GPU: `python3 scripts/smoke_mapper.py data/calibration`.
-- **[Guía de comprobación del sistema completo con la bag](docs/comprobacion.md)** (partes 1, 2 y 3).
-  [Prompt para hacerla con Claude Code](docs/prompt_comprobacion.md).
+- Resultado con la bag completa (Keble College 02): 3005 de 3007 nubes procesadas, 29 ms por
+  nube de media, 3,2 M vóxeles (2,07 M con clase).
+
+## Parte 4 · Evaluación
+
+Segmentación frente a 12 fotos etiquetadas a mano: **mIoU 0,577** (suelo 0,81, edificio 0,76,
+vegetación 0,37) y análisis del mapa (reparto de clases, confianza, votos, `min_votes`,
+inclinación del suelo).
+
+- [Protocolo, tablas y figuras](docs/parte4.md).
+- `python3 scripts/evaluate_segmentation.py --pred <predicciones> --ref <referencia> --output <carpeta>`
+- `python3 scripts/analyze_map.py --run-dir outputs/<fecha> --output outputs/eval --figures docs/figuras`
+- Pruebas: `python3 -m pytest scripts/test_parte4.py -v`.
 
 ## Equipo
 
@@ -144,7 +159,7 @@ Después acumula los votos de clase en un mapa de vóxeles de 10 cm en `odom`.
 | 1 · Segmentación de imágenes | Carlos Pérez Amat |
 | 2 · Proyección cámara-LiDAR | Dennis García Solera |
 | 3 · Integración en ROS 2 y mapa 3D | Joel Expósito Bajo |
-| 4 · Evaluación, resultados y memoria | Paulino Sanchiz Martinez |
+| 4 · Evaluación y resultados | Paulino Sanchiz Martinez |
 
 ## Forma de trabajo
 
