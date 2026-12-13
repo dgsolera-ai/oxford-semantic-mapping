@@ -1,5 +1,5 @@
 {
-  "run_dir": "/home/claude/w/Paulino/outputs/20261209-113551",
+  "run_dir": "outputs/20261209-113551",
   "voxel_size": 0.1,
   "clases": {
     "n_total": 3236503,
