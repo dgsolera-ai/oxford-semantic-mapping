@@ -13,7 +13,7 @@ No modifica el código de las partes 1, 2 y 3. Los números de este documento sa
 |---|---|
 | A · Evaluar la segmentación (confusión, IoU, mIoU) | **Hecha** con 12 fotos de Keble College 02 etiquetadas a mano, en dos configuraciones (768 × 576 y 1024 × 768). |
 | B · Analizar el mapa 3D | **Hecha** con la pasada completa `outputs/20261209-113551`. |
-| Figuras del mapa con CloudCompare/MeshLab | Pendiente (hay vistas aérea y lateral generadas con matplotlib, ver §2.5). |
+| Figuras del mapa con CloudCompare | Hechas (lateral, aérea y detalle, ver §2.5). |
 
 ---
 
@@ -191,7 +191,11 @@ Generadas con `analyze_map.py` (matplotlib, reproducibles). Color por clase gana
 ![Vista aérea](figuras/p4_mapa_arriba.png)
 ![Vista lateral](figuras/p4_mapa_lateral.png)
 
-Pendiente para la memoria: 2-3 capturas de `semantic_map.ply` en CloudCompare o MeshLab (vista lateral, aérea y un detalle, por ejemplo una fachada con vegetación delante).
+Capturas de `semantic_map.ply` en CloudCompare, coloreado por clase (rojo = edificio, verde = vegetación, marrón = suelo, azul = vehículo, gris = sin clase, que incluye los vóxeles sin votos):
+
+![Vista lateral](figuras/p4_cc_lateral.png)
+![Vista aérea](figuras/p4_cc_aerea.png)
+![Detalle de fachada con vegetación](figuras/p4_cc_detalle.png)
 
 ### 2.6 Observación: el suelo del mapa no es horizontal
 
