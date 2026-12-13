@@ -11,7 +11,7 @@ No modifica el código de las partes 1, 2 y 3. Los números de este documento sa
 
 | Tarea | Estado |
 |---|---|
-| A · Evaluar la segmentación (confusión, IoU, mIoU) | Script listo y probado con datos sintéticos. **Resultados pendientes**: faltan las máscaras etiquetadas a mano. |
+| A · Evaluar la segmentación (confusión, IoU, mIoU) | **Hecha** con 12 fotos de Keble College 02 etiquetadas a mano, en dos configuraciones (768 × 576 y 1024 × 768). |
 | B · Analizar el mapa 3D | **Hecha** con la pasada completa `outputs/20261209-113551`. |
 | Figuras del mapa con CloudCompare/MeshLab | Pendiente (hay vistas aérea y lateral generadas con matplotlib, ver §2.5). |
 
@@ -37,25 +37,53 @@ Las máscaras predichas son `<n>_<foto>_raw_labels.png`; el script las empareja 
 
 ### Resultados
 
-> **PENDIENTE.** No se rellena nada hasta tener las etiquetas; esta tabla debe copiarse de la salida del script.
+Referencia: 12 fotos de Keble College 02 etiquetadas a mano con polígonos (labelme), 18.662.400 píxeles en total. Ningún píxel se marcó como `ignorar`
+(la suma de la matriz coincide con 12 × 1440 × 1080). Evaluado en una RTX 3050 Laptop de 4 GB, FP32, lote 1.
 
-| Clase | IoU 768 × 576 | IoU 1024 × 768 |
-|---|---:|---:|
-| sin_clase | — | — |
-| edificio | — | — |
-| vegetación | — | — |
-| suelo | — | — |
-| persona | — | — |
-| vehículo | — | — |
-| **mIoU** | — | — |
-| Precisión por píxel | — | — |
+| Clase | Píxeles ref. | IoU 768 × 576 | IoU 1024 × 768 |
+|---|---:|---:|---:|
+| sin_clase | 3.339.426 | 0,5672 | 0,5377 |
+| edificio | 8.785.181 | 0,7637 | 0,7594 |
+| vegetación | 411.425 | 0,3704 | 0,3190 |
+| suelo | 6.090.145 | 0,8058 | 0,7827 |
+| persona | 0 | — | — |
+| vehículo | 36.223 | 0,3761 | 0,4220 |
+| **mIoU** (5 clases presentes en la referencia) | | **0,5766** | **0,5642** |
+| Precisión por píxel | | 0,8391 | 0,8259 |
 
-Figura prevista: `docs/figuras/p4_confusion_768.png` (y 1024). Comentar 3-4 líneas: qué clase va mejor y peor, y por qué.
+Tiempo por imagen, medido con `segment_images.py` sobre las mismas 12 fotos (36 mediciones por configuración, 5 pasadas de calentamiento):
+
+| Resolución interna | Media ms | P95 ms | img/s | Pico de memoria PyTorch |
+|---|---:|---:|---:|---:|
+| 768 × 576 | 56,04 | 59,62 | 17,84 | 279,94 MiB |
+| 1024 × 768 | 100,63 | 109,59 | 9,94 | 474,97 MiB |
+
+Los tiempos son de una RTX 3050 Laptop; los de la Parte 1 (53,55 y 75,91 ms) son de una RTX 4060 Laptop, por eso no coinciden. El pico de memoria sí coincide exactamente con el de la Parte 1.
+
+Matrices de confusión: `figuras/p4_confusion_768.png` y `figuras/p4_confusion_1024.png`. CSV y JSON en
+`evidencias/parte4/segmentacion_768/` y `evidencias/parte4/segmentacion_1024/`.
+
+![Confusión 768](figuras/p4_confusion_768.png)
+![Confusión 1024](figuras/p4_confusion_1024.png)
+
+**Comparación de configuraciones**
+- **1024 × 768 no mejora a 768 × 576**: mIoU 0,564 frente a 0,577 y precisión por píxel 0,826 frente a 0,839, con casi el doble de tiempo (100,6 frente a 56,0 ms). Con solo 12 fotos y sin medir la incertidumbre, una diferencia de 1,2 puntos de mIoU no permite decir que 768 sea mejor, solo que 1024 no compensa su coste. Esto respalda la elección de la Parte 1.
+- La única clase donde 1024 sale por delante es vehículo (0,422 frente a 0,376), pero hay solo 36.223 píxeles de referencia (0,19 % del total) y no es una diferencia fiable.
+
+**Por clase (768 × 576)**
+- **Mejores: suelo (0,806) y edificio (0,764)**, las dos clases con más píxeles.
+- **Peor: vegetación (0,370).** El recall es alto (0,895) pero la precisión baja (0,387): el modelo predice 950.473 píxeles de vegetación frente a 411.425 en la referencia (2,3 veces más). De lo que predice como vegetación, el 38,7 % es suelo en la referencia y el 19,3 % edificio. El 6,0 % del suelo de la referencia se predice como vegetación (8,6 % a 1024 × 768). Hipótesis sin comprobar: el modelo etiqueta partes del césped como vegetación y no como terreno, y las zonas de edificio cubiertas de plantas o con arbustos delante también se le van a vegetación.
+- **sin_clase (0,567) frente a edificio:** la mayor confusión fuera de la diagonal es de 953.303 píxeles de `sin_clase` en la referencia predichos como edificio (28,5 % de `sin_clase`). Hay dos explicaciones que esta evaluación no puede separar: que el modelo extienda «edificio» sobre tejados, chimeneas o bordes con el cielo, y que la referencia, hecha con polígonos gruesos, deje sin dibujar parte de esas zonas. También hay 444.664 píxeles de edificio predichos como `sin_clase`. Parte de este error es, por tanto, ruido de la etiqueta manual.
+- **vehículo (0,376):** el 24,3 % de sus píxeles de referencia se predicen como edificio. Con 36.223 píxeles en pocas fotos, es un indicio y no una medida.
+- **persona:** no se etiquetó ninguna persona y el modelo predice 4.424 píxeles (0,02 % del total). La clase queda fuera del mIoU, así que **no se puede evaluar** con estas 12 fotos.
+
+**Criterio de etiquetado**: el cielo no se dibuja (queda en `sin_clase`, igual que postes, señales y vallas según `classes.yaml`); el césped y el camino son `suelo`; arbustos y setos son `vegetacion`;
+los polígonos de edificio siguen el contorno de tejados y chimeneas. *(Completar aquí qué se hizo con techo y escaleras de la foto de interior.)*
 
 ### Precauciones al interpretar
 
 - Con solo 8-12 imágenes de una misma secuencia, el IoU de las clases con pocos píxeles (persona, vehículo) será muy ruidoso. Una clase que no esté en la referencia queda fuera del mIoU (así lo pide el encargo) y el script lo avisa.
-- La comparación 768 × 576 frente a 1024 × 768 cierra la pregunta que dejó abierta la Parte 1 (`resultados_parte1.md`: «su exactitud frente a 1024 × 768 queda pendiente de la anotación»).
+- La comparación 768 × 576 frente a 1024 × 768 cierra la pregunta que dejó abierta la Parte 1 (`resultados_parte1.md`: «su exactitud frente a 1024 × 768 queda pendiente de la anotación»). El resultado está en la sección anterior.
 - Hay que etiquetar siguiendo la agrupación de clases del grupo, no la de Cityscapes; si no, se contaría como error del modelo una decisión de clases.
 
 ---
@@ -178,7 +206,8 @@ No es un fallo de las partes 1-3 por sí mismo; conviene avisar al grupo.
 
 ## 3. Límites de esta evaluación
 
-- No hay etiquetas en 3D: todo lo del mapa describe cómo se comporta la votación, no si las clases son correctas. La exactitud solo se mide en 2D (Tarea A) sobre unas pocas fotos.
+- No hay etiquetas en 3D: todo lo del mapa describe cómo se comporta la votación, no si las clases son correctas. La exactitud solo se mide en 2D (Tarea A), sobre 12 fotos de una sola secuencia.
+- La referencia la ha etiquetado una sola persona con polígonos gruesos; no se ha medido el acuerdo entre anotadores, así que parte de la confusión puede ser ruido de etiquetado.
 - Una sola secuencia (Keble College 02) y una sola pasada: no se ha medido la variación entre ejecuciones.
 - Los tiempos de la pasada (media 29 ms por nube) son de Joel y no se han vuelto a medir aquí.
 
