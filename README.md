@@ -143,6 +143,20 @@ Después acumula los votos de clase en un mapa de vóxeles de 10 cm en `odom`.
 - Resultado con la bag completa (Keble College 02): 3005 de 3007 nubes procesadas, 29 ms por
   nube de media, 3,2 M vóxeles (2,07 M con clase).
 
+### Demo visual (vídeo)
+
+Para ver a la vez la cámara, la segmentación en colores y el mapa, como en el GIF de arriba.
+Cada comando en su terminal del contenedor:
+
+```bash
+python3 scripts/demo_colores.py                                     # 1) colores de la segmentación
+RVIZ=false ./scripts/run.sh ~/ros2_ws/1710255615_2024-03-12-15-00-16  # 2) el sistema, sin su RViz
+rviz2 -d scripts/demo.rviz                                          # 3) RViz con cámara, segmentación y mapa
+```
+
+`demo_colores.py` no forma parte del sistema: solo publica `/demo/camara` y
+`/demo/segmentacion` para mostrarlas en RViz.
+
 ## Parte 4 · Evaluación
 
 Segmentación frente a 12 fotos etiquetadas a mano: **mIoU 0,577** (suelo 0,81, edificio 0,76,
