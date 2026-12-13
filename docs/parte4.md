@@ -77,8 +77,7 @@ Matrices de confusión: `figuras/p4_confusion_768.png` y `figuras/p4_confusion_1
 - **vehículo (0,376):** el 24,3 % de sus píxeles de referencia se predicen como edificio. Con 36.223 píxeles en pocas fotos, es un indicio y no una medida.
 - **persona:** no se etiquetó ninguna persona y el modelo predice 4.424 píxeles (0,02 % del total). La clase queda fuera del mIoU, así que **no se puede evaluar** con estas 12 fotos.
 
-**Criterio de etiquetado**: el cielo no se dibuja (queda en `sin_clase`, igual que postes, señales y vallas según `classes.yaml`); el césped y el camino son `suelo`; arbustos y setos son `vegetacion`;
-los polígonos de edificio siguen el contorno de tejados y chimeneas. *(Completar aquí qué se hizo con techo y escaleras de la foto de interior.)*
+**Criterio de etiquetado**: el cielo no se dibuja (queda en `sin_clase`, igual que postes, señales y vallas según `classes.yaml`); el césped y el camino son `suelo`; arbustos y setos son `vegetacion`; los polígonos de edificio siguen el contorno de tejados y chimeneas. En la foto de interior, las paredes de ladrillo y el arco son `edificio` y las baldosas son `suelo`; el techo, las escaleras y los carteles quedan sin dibujar (`sin_clase`).
 
 ### Precauciones al interpretar
 
