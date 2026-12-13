@@ -1,5 +1,7 @@
 # Oxford Semantic Mapping
 
+![Construcción del mapa semántico en tiempo real](docs/figuras/demo_mapa.gif)
+
 Mapa semántico 3D con **ROS 2 Jazzy** a partir de las imágenes y el LiDAR del
 [Oxford Spires Dataset](https://dynamic.robots.ox.ac.uk/datasets/oxford-spires/):
 cada punto de la nube queda etiquetado según lo que es (edificio, vegetación, suelo, persona…).
