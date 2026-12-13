@@ -1,0 +1,22 @@
+{
+  "imagenes": 12,
+  "miou": 0.5641584944240072,
+  "accuracy": 0.8258550347222222,
+  "iou": {
+    "sin_clase": 0.5377066492887634,
+    "edificio": 0.7594141358316673,
+    "vegetacion": 0.3189553787616742,
+    "suelo": 0.7827332460663498,
+    "persona": 0.0,
+    "vehiculo": 0.42198306217158127
+  },
+  "clases_en_referencia": [
+    "sin_clase",
+    "edificio",
+    "vegetacion",
+    "suelo",
+    "vehiculo"
+  ],
+  "pred_dir": "data\\eval\\pred_1024",
+  "ref_dir": "data\\eval\\referencia"
+}
